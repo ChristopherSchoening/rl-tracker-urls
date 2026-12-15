@@ -6,16 +6,24 @@ description: Get the Rocket League Tracker Network (rltracker, tracker.gg) profi
 
 # Rocket League tracker URLs
 
-Run the bundled script (in `scripts/` next to this file; Python 3.8+, no packages needed):
+Run the bundled script for the user's system. It is in `scripts/` next to this file and needs nothing installed.
+
+Windows:
 
 ```powershell
-python "<this skill's folder>\scripts\tracker_urls.py" [replay] [--json] [--open] [--demos <folder>]
+& "<this skill's folder>\scripts\tracker_urls.cmd" [replay] [--json] [--open] [--demos <folder>]
+```
+
+Linux:
+
+```sh
+sh "<this skill's folder>/scripts/tracker_urls.sh" [replay] [--json] [--open] [--demos <folder>]
 ```
 
 - **`replay`**: a path, or a file name / replay ID from the Demos folder (the first few characters are enough if unique). Leave it out when the user names no replay, and the script takes the most recently saved one.
 - **`--open`**: opens every profile in the user's default browser. Only use it when they ask for the pages to be opened; by default they want the links to click themselves.
 - **`--json`**: use when the result feeds another step. It also has Epic account IDs.
-- **`--demos`**: only needed when the replays are not in `Documents\My Games\Rocket League\TAGame\Demos`.
+- **`--demos`**: only needed when the script can't find the replay folder itself. It looks in `Documents\My Games\Rocket League\TAGame\Demos`, on Linux inside the Steam (Proton) library.
 
 ## Answer format
 
